@@ -173,7 +173,6 @@ textarea{flex:1;font:15px var(--f-body);border:1px solid var(--line);background:
     </div>
     <nav aria-label="Views">
       <a href="#fabs" data-v="fabs">Fabs from space</a>
-      <a href="#signals" data-v="signals">Signals</a>
       <a href="#wave" data-v="wave">Tool wave</a>
       <a href="#imports" data-v="imports">Tool imports</a>
       <a href="#boards" data-v="boards">Board makers</a>
@@ -184,7 +183,7 @@ textarea{flex:1;font:15px var(--f-body);border:1px solid var(--line);background:
 
 <main class="wrap">
   <!-- SIGNALS -->
-  <section class="view" id="v-signals">
+  <section class="view" id="v-signals" hidden>
     <h2>Is 2028 really the peak? We check from orbit and the customs desk.</h2>
     <p class="lede">AI capex reaches MKS in sequence. Each step leaves a trace we can measure before MKS reports it. Every signal below says which thesis it tests and whether it supports or challenges our long.</p>
     <div class="chain" aria-label="Sequence">
@@ -686,7 +685,7 @@ const vmark={Supports:"▲",Watch:"●",Against:"▼",Method:"◆"};
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 /* ---------- routing ---------- */
-const VIEWS=["signals","wave","fabs","imports","boards","ask"];
+const VIEWS=["fabs","wave","imports","boards","ask"];
 function route(){
   const h=(location.hash||"#fabs").slice(1);
   let v=VIEWS.includes(h)?h:"fabs";
@@ -793,7 +792,7 @@ $("#play").addEventListener("click",()=>{if(timer){stop();return}
   if(idx>=RAW.imgs[cur].length-1)idx=0;show();$("#play").textContent="Pause";
   timer=setInterval(()=>{if(idx>=RAW.imgs[cur].length-1){stop();return}idx++;show()},750)});
 $("#slider").addEventListener("input",e=>{stop();idx=+e.target.value;show()});
-$("#cmp").addEventListener("click",()=>{cmp=!cmp;$("#cmp").setAttribute("aria-pressed",cmp);$("#cmp").textContent=cmp?"Stop comparing":"Compare with first image";show()});
+$("#cmp").addEventListener("click",()=>{cmp=!cmp;if(cmp&&idx===0)idx=RAW.imgs[cur].length-1;$("#cmp").setAttribute("aria-pressed",cmp);$("#cmp").textContent=cmp?"Stop comparing":"Compare with first image";show()});
 $("#lab").addEventListener("click",()=>{showLabels=!showLabels;$("#lab").setAttribute("aria-pressed",showLabels);$("#lab").textContent=showLabels?"Labels on":"Labels off";show()});
 $("#cut").addEventListener("input",e=>$("#viewer").style.setProperty("--cut",e.target.value+"%"));
 // drag on image to move the divider
