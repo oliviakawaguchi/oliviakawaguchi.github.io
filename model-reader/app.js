@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   const E = window.ModelEngine, $ = s => document.querySelector(s);
-  const SAMPLE = "sample/MKSI_Public_Model_v8.xlsx";
+  const SAMPLE = "sample/MKSI_Public_Model_v12.xlsx";
   let M = null, M2 = null, name1 = "", name2 = "", outKey = null, isSample = true, sheet = null, selKey = null, openRow = null, withActuals = false;
 
   /* ---------- formatting ---------- */
@@ -64,7 +64,7 @@
   }
   async function loadSample() {
     const r = await fetch(SAMPLE); const b = await r.arrayBuffer();
-    await loadBuffer(b, "MKSI pitch model (v8), public-data version", true);
+    await loadBuffer(b, "MKSI pitch model (v12), public-data version", true);
   }
   function readFile(f) { if (!f) return; const fr = new FileReader(); fr.onload = () => loadBuffer(fr.result, f.name, false); fr.readAsArrayBuffer(f); }
 
