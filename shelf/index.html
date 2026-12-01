@@ -158,6 +158,7 @@ h3{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 6px;lett
 .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:0 0 12px}
 .leg span{display:flex;align-items:center;gap:5px}
 .leg i{width:11px;height:11px;border-radius:2px;display:block}
+.brow.natl{border-bottom:2px solid var(--fg)} .brow.natl .lbl{font-weight:700}
 .brow.tight{padding:3px 0;border:none}
 .brow.tight .lbl{font-size:13px}
 .brow.tight .track{height:16px}
@@ -216,10 +217,9 @@ h3{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 6px;lett
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-p="guess" aria-selected="true">Guess first</button>
     <button class="tab" role="tab" data-p="map" aria-selected="false">The map</button>
+    <button class="tab" role="tab" data-p="depth" aria-selected="false">Depth</button>
     <button class="tab" role="tab" data-p="shelf" aria-selected="false">The shelf</button>
     <button class="tab" role="tab" data-p="energy" aria-selected="false">Energy</button>
-    <button class="tab" role="tab" data-p="depth" aria-selected="false">Depth</button>
-    <button class="tab" role="tab" data-p="says" aria-selected="false">What it says</button>
   </div>
 
   <section class="panel" id="p-guess" role="tabpanel">
@@ -328,22 +328,8 @@ h3{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 6px;lett
     <p class="dek">Distinct products on each brand&rsquo;s search page, read at the same 25 chains on 30 November. Eight brands, two hundred reads.</p>
 
     <div class="chart">
-      <h3>Who holds the energy shelf</h3>
-      <p class="cap">Total distinct products across all 25 chains, grouped by the system that distributes the brand.</p>
-      <div id="dsys"></div>
-      <div class="axis"><span>0</span><span id="dsysmax"></span></div>
-    </div>
-
-    <div class="chart">
-      <h3>Brand by brand</h3>
-      <p class="cap">Bloom alone is deeper than Alani Nu, which Pepsi distributes. Black Rifle is the newest and barely in grocery.</p>
-      <div id="dbrand"></div>
-      <div class="axis"><span>0</span><span id="dbrandmax"></span></div>
-    </div>
-
-    <div class="chart">
       <h3>Keurig Dr Pepper&rsquo;s share of shelf depth, by region</h3>
-      <p class="cap">Share of the eight tracked brands&rsquo; products. The Midwest is deepest &mdash; the reverse of the soda launches, where it ran fourth.</p>
+      <p class="cap">Share of the eight tracked brands&rsquo; products, against the national figure at the top. The Midwest is deepest &mdash; the reverse of the soda launches, where it ran fourth.</p>
       <div id="dreg"></div>
       <div class="axis"><span>0%</span><span>40%</span></div>
     </div>
@@ -361,108 +347,20 @@ h3{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 6px;lett
     </div>
 
     <div class="chart">
-      <h3>What this does not say</h3>
-      <div class="nots">
-        <div class="not"><b>floors</b><span>Counts stop at the first results page, about 45 products. Harmons reads 41 Monster and 42 Red Bull; both are floors, not counts.</span></div>
-        <div class="not"><b>not facings</b><span>Distinct products, not shelf space and not volume. A chain can carry twelve flavours in one narrow bay.</span></div>
-        <div class="not"><b>grocery only</b><span>All 25 are supermarket banners, Meijer the one supercenter. Convenience &mdash; where energy actually sells &mdash; is absent entirely, along with mass, club, drug and fountain. Every convenience chain we tried refuses to show a catalogue without a named store. That gap runs one way: it understates Black Rifle, which is built for convenience, and leaves grocery-led Bloom close to whole. Keurig Dr Pepper&rsquo;s 774 is the conservative side of the error.</span></div>
-        <div class="not"><b>a feed that moved</b><span>On 17 November Red Bull read zero at Smith&rsquo;s, King Soopers and Fred Meyer, on fully loaded pages, and we put it down to Kroger&rsquo;s delivery feed. On 30 November all three listed it: 25, 21 and 27 products. Those 73 alone take Keurig Dr Pepper&rsquo;s share from 29.2% to 27.5%. Leave them out and the like-for-like figure is 28.2%: a small slip, within the noise of two reads.</span></div>
-        <div class="not"><b>remeasured</b><span>An earlier read of this same shelf used page text and missed products that load late. Nine of a hundred cells read empty when they were not, and two findings drawn from them were withdrawn. These counts replace them.</span></div>
-      </div>
+      <h3>Who holds the energy shelf</h3>
+      <p class="cap">Total distinct products across all 25 chains, grouped by the system that distributes the brand.</p>
+      <div id="dsys"></div>
+      <div class="axis"><span>0</span><span id="dsysmax"></span></div>
+    </div>
+
+    <div class="chart">
+      <h3>Brand by brand</h3>
+      <p class="cap">Bloom alone is deeper than Alani Nu, which Pepsi distributes. Black Rifle is the newest and barely in grocery.</p>
+      <div id="dbrand"></div>
+      <div class="axis"><span>0</span><span id="dbrandmax"></span></div>
     </div>
   </section>
 
-  <section class="panel" id="p-says" role="tabpanel" hidden>
-    <p class="pull">A launch arrives as a pair, one chain at a time.</p>
-
-    <div class="chart">
-      <h3>How far each launch has travelled</h3>
-      <p class="cap">Chains stocking it, of 25. Grouped by year of launch, so the comparison is age for age.</p>
-      <p class="grp">Launched 2025</p>
-      <div class="brow"><div class="lbl">Dr Pepper Blackberry</div>
-        <div class="track"><div class="fill kdp" style="width:88%"></div></div><div class="val">22</div></div>
-      <div class="brow"><div class="lbl">Pepsi Wild Cherry &amp; Cream</div>
-        <div class="track"><div class="fill pep" style="width:88%"></div></div><div class="val">22</div></div>
-      <p class="grp">Launched 2026</p>
-      <div class="brow"><div class="lbl">Coca-Cola Cherry Float</div>
-        <div class="track"><div class="fill ko" style="width:80%"></div></div><div class="val">20</div></div>
-      <div class="brow"><div class="lbl">Dr Pepper Creamy Coconut</div>
-        <div class="track"><div class="fill kdp" style="width:44%"></div></div><div class="val">11</div></div>
-      <div class="axis"><span>0</span><span>25 chains</span></div>
-    </div>
-
-    <div class="chart">
-      <h3>When it lands, it lands as two</h3>
-      <p class="cap">Of the chains stocking each launch, how many take both the regular and the zero-sugar pack.</p>
-      <div class="brow"><div class="lbl">Blackberry<em>22 chains</em></div>
-        <div class="track"><div class="fill kdp" style="width:91%"></div><div class="fill kdp soft" style="width:9%"></div></div>
-        <div class="val">20</div></div>
-      <div class="brow"><div class="lbl">Wild Cherry &amp; Cream<em>22 chains</em></div>
-        <div class="track"><div class="fill pep" style="width:86%"></div><div class="fill pep soft" style="width:14%"></div></div>
-        <div class="val">19</div></div>
-      <div class="brow"><div class="lbl">Cherry Float<em>20 chains</em></div>
-        <div class="track"><div class="fill ko" style="width:80%"></div><div class="fill ko soft" style="width:20%"></div></div>
-        <div class="val">16</div></div>
-      <div class="brow"><div class="lbl">Creamy Coconut<em>11 chains</em></div>
-        <div class="track"><div class="fill kdp" style="width:64%"></div><div class="fill kdp soft" style="width:36%"></div></div>
-        <div class="val">7</div></div>
-      <div class="key"><span><i style="background:var(--kdp)"></i>both packs</span>
-        <span><i style="background:var(--kdp);opacity:.32"></i>one pack only</span></div>
-    </div>
-
-    <div class="chart">
-      <h3>Where the 2026 flavour went first</h3>
-      <p class="cap">Creamy Coconut, average SKUs per chain, by group. Two is full depth. On 17 November Texas and Oklahoma tied for the lead; Tom Thumb has since dropped both packs.</p>
-      <div class="brow"><div class="lbl">Mountain West<em>4 chains</em></div>
-        <div class="track"><div class="fill kdp" style="width:87.5%"></div></div><div class="val">1.75</div></div>
-      <div class="brow"><div class="lbl">Pacific<em>3 chains</em></div>
-        <div class="track"><div class="fill kdp" style="width:66.5%"></div></div><div class="val">1.33</div></div>
-      <div class="brow"><div class="lbl">Texas and Oklahoma<em>4 chains</em></div>
-        <div class="track"><div class="fill kdp" style="width:50%"></div></div><div class="val">1.00</div></div>
-      <div class="brow"><div class="lbl">Midwest<em>5 chains</em></div>
-        <div class="track"><div class="fill kdp" style="width:20%"></div></div><div class="val">0.40</div></div>
-      <div class="brow"><div class="lbl">Southeast<em>5 chains</em></div>
-        <div class="track"><div class="fill kdp" style="width:10%"></div></div><div class="val">0.20</div></div>
-      <div class="brow"><div class="lbl">Northeast<em>4 chains</em></div>
-        <div class="track"></div><div class="val">0.00</div></div>
-      <div class="axis"><span>0</span><span>2 SKUs</span></div>
-    </div>
-
-    <div class="chart">
-      <h3>Two weeks on</h3>
-      <p class="cap">23 of the 100 chain-by-launch cells changed between 17 and 30 November. Most of the movement nets to nothing.</p>
-      <div class="nots">
-        <div class="not"><b>Creamy Coconut</b><span>Still 11 chains, but a different 11. In: Ingles, King Soopers, Fred Meyer. Out: Publix, Tom Thumb, Festival Foods. Chains with both packs rose from five to seven.</span></div>
-        <div class="not"><b>Cherry Float</b><span>19 chains to 20. Arrived at Rouses and Bashas&rsquo;, gone at Stop &amp; Shop Express. Four chains now carry only one of its two packs, up from two &mdash; the pair rule is loosest for Coca-Cola.</span></div>
-        <div class="not"><b>Wild Cherry &amp; Cream</b><span>20 chains to 22, adding ShopRite and King Soopers.</span></div>
-        <div class="not"><b>Blackberry</b><span>22 chains both times. Food Lion and ShopRite filled in the zero-sugar pack; Bashas&rsquo; lost its regular one.</span></div>
-      </div>
-    </div>
-
-    <div class="chart">
-      <h3>What would break it</h3>
-      <p class="cap">Fixed 17 November, before the second round was read. Nothing broke. Creamy Coconut has not moved toward 15.</p>
-      <table class="kill">
-        <thead><tr><th>Measure</th><th>17 Nov</th><th>30 Nov</th><th>Breaks at</th></tr></thead>
-        <tbody>
-          <tr><td>Blackberry, chains stocking</td><td>22</td><td>22</td><td>below 20</td></tr>
-          <tr><td>Creamy Coconut, chains stocking</td><td>11</td><td>11</td><td>under 15 at the end of Q1</td></tr>
-          <tr><td>Dr Pepper 12-pack at Price Chopper</td><td>0</td><td>0</td><td>any appearance</td></tr>
-          <tr><td>Blackberry arriving as a pair</td><td>19 / 22</td><td>20 / 22</td><td>below 15</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="chart">
-      <h3>What this is not</h3>
-      <div class="nots">
-        <div class="not"><b>not share</b><span>Shelf width. No volume, no facings, no sell-through.</span></div>
-        <div class="not"><b>not price</b><span>At four chains Dr Pepper held list price most often. At 25 the ranking vanished.</span></div>
-        <div class="not"><b>not yet a trend</b><span>Two reads. Some of the churn is what a catalogue happens to list that day, and the second round read product cards rather than page text. Cards that omit their pack size were missed at first; 40 pages were re-read by hand to catch them.</span></div>
-        <div class="not"><b>not the multiple</b><span>Two launch SKUs cannot carry a Beverage re-rating.</span></div>
-      </div>
-    </div>
-  </section>
 
   <p class="note">
     <b>Counted:</b> 12-can fridge packs only, regular and zero sugar separately. Dr Pepper Blackberry and
@@ -538,7 +436,11 @@ if (typeof SKU !== "undefined" && SKU) {
   }).join("");
   document.getElementById("dbrandmax").textContent = bmax + " products";
 
-  document.getElementById("dreg").innerHTML = Object.keys(SKU.regions).map(function(g){
+  var natShare = 100 * SKU.sysn.KDP / SKU.tot;
+  document.getElementById("dreg").innerHTML =
+    dbar("National", SKU.chains.length + " chains &middot; " + (SKU.sysn.KDP / SKU.chains.length).toFixed(1) + " per chain",
+         "kdp", 100 * natShare / 40, natShare.toFixed(1) + "%").replace('class="brow"', 'class="brow natl"') +
+    Object.keys(SKU.regions).map(function(g){
     var r = SKU.regions[g];
     return dbar(g, r.n + " chains &middot; " + r.per + " per chain", "kdp",
                 100 * r.share / 40, r.share + "%");
