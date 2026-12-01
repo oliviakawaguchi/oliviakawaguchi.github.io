@@ -91,7 +91,7 @@ ol.kill li{margin-bottom:6px}
     </div>
     <div class="pane rise" style="animation-delay:.15s">
       <h2><span>Diagnosis</span><span id="flagcount"></span></h2>
-      <p class="scan">Checked against 59 past cases · 5 similar semiconductor cases · 27 monitored news items applied (2026.11.17)</p>
+      <p class="scan">Checked against 59 past cases · 5 similar semiconductor cases · 27 monitored news items applied (through 2026.11.17) · compared with the previous version</p>
       <div class="checks" id="checks"></div>
       <div id="flags"></div>
     </div>
@@ -133,7 +133,7 @@ function render(){
     ${f.update?`<div class="upd ${f.update.verdict}"><b>Confirmed by monitoring · ${f.update.date.replaceAll("-",".")} · ${{support:"Supports",contradict:"Contradicts",neutral:"Neutral"}[f.update.verdict]}</b>${f.update.text}${f.update.source?` <a href="${f.update.source}" target="_blank" rel="noopener">Source ↗</a>`:""}</div>`:""}
     <div class="fix"><b>AI suggestion</b>${f.fix}</div></div>`).join("");
   $("kill").innerHTML=M.killCriteria.map(k=>`<li>${k}</li>`).join("");
-  const today=new Date("2026-11-17");
+  const today=new Date("2026-12-01");
   $("timers").innerHTML=M.timers.map(t=>{const d=Math.ceil((new Date(t.deadline)-today)/864e5);return `<div class="timer"><div class="l">${t.label}</div><div class="m">${t.metric}</div><div class="d">${t.deadline.replaceAll("-",".")} · ${d} days left</div></div>`}).join("");
 }
 $("go").onclick=run;

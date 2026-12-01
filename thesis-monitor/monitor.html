@@ -41,7 +41,7 @@ td .tag{font-family:var(--mono);font-size:.68rem;color:var(--accent)}
 .gauge{position:relative;height:8px;background:var(--line);border-radius:4px;margin:6px 0}
 .gauge .zero{position:absolute;left:33.3%;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
 .gauge .fill{position:absolute;top:0;bottom:0;border-radius:4px;transition:all .5s}
-.gauge .tgt{position:absolute;left:60.9%;top:-4px;width:2px;height:16px;background:var(--good)}
+.gauge .tgt{position:absolute;left:58.6%;top:-4px;width:2px;height:16px;background:var(--good)}
 .pchart{min-width:0;display:flex;flex-direction:column}
 .pchart svg{width:100%;height:220px;display:block}
 .legend{display:flex;gap:14px;font-family:var(--mono);font-size:.68rem;color:var(--muted);flex-wrap:wrap;margin-top:4px}
@@ -78,17 +78,17 @@ tr.hit td{animation:hit 1.6s ease-out}
     <div class="pmeter">
       <div class="l">If bought at the 11/13 close of $215.65</div>
       <div class="big" id="pret">—</div>
-      <div class="gauge" aria-hidden="true"><span class="zero"></span><span class="fill" id="pfill"></span><span class="tgt" title="Target $305"></span></div>
+      <div class="gauge" aria-hidden="true"><span class="zero"></span><span class="fill" id="pfill"></span><span class="tgt" title="Target $297.5"></span></div>
       <div class="rows">
         <div><span>Last price</span><b id="pnow">—</b></div>
-        <div><span>To target $305</span><b id="pto">—</b></div>
+        <div><span>To target $297.5</span><b id="pto">—</b></div>
         <div><span>To bear $205</span><b id="pbear">—</b></div>
         <div><span>S&amp;P 500, same period</span><b id="pspx">—</b></div>
       </div>
       <div class="asof" id="pasof"></div>
     </div>
     <div class="pchart"><svg id="pchart" role="img" aria-label="MKSI price"></svg>
-      <div class="legend"><span><i style="background:var(--accent)"></i>MKSI</span><span><i style="background:var(--good);height:8px;width:8px;border-radius:50%"></i>Supporting news</span><span><i style="background:var(--bad);height:8px;width:8px;border-radius:50%"></i>Contradicting news</span><span><i style="border-top:1px dashed var(--good);height:0"></i>Target $305</span><span><i style="border-top:1px dashed var(--bad);height:0"></i>Bear $205</span></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>MKSI</span><span><i style="background:var(--good);height:8px;width:8px;border-radius:50%"></i>Supporting news</span><span><i style="background:var(--bad);height:8px;width:8px;border-radius:50%"></i>Contradicting news</span><span><i style="border-top:1px dashed var(--good);height:0"></i>Target $297.5</span><span><i style="border-top:1px dashed var(--bad);height:0"></i>Bear $205</span></div>
     </div>
   </section>
 
@@ -131,7 +131,7 @@ const st={ok:["ok","Supports"],watch:["watch","At risk"],broken:["broken","Contr
 const groups=["T1","T2","T3"];
 const col=h=>h>=60?"var(--good)":h>=35?"var(--warn)":"var(--bad)";
 // state: health starts from the pitch-time baseline; each judged item moves it and may update a watch row
-const BASE={T1:62,T2:58,T3:60}, SCALE=0.6; // T2 starts lower: the market still doubts the 2028 multiple
+const BASE={T1:58,T2:60,T3:62}, SCALE=0.6; // T1 starts lower: the market still doubts the 2028 multiple
 let health, watch, shownItems;
 function resetState(){health={...BASE};watch=M.watch.map(w=>({...w}));shownItems=[]}
 function renderStrip(){
