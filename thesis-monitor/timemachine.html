@@ -310,7 +310,7 @@ function tick(ts){
   requestAnimationFrame(tick);
 }
 let cueNo=0;
-function pauseAt(text){const pm=document.querySelector(".pnl");pm.classList.remove("pulse");void pm.offsetWidth;pm.classList.add("pulse");playing=false;last=0;setLive(false);$("play").textContent="▶ Resume";cueNo++;$("cuen").textContent=`Talking point ${cueNo} · ${fmt(now)}`;$("cuet").textContent=text;$("cue").hidden=false}
+function pauseAt(text){const pm=document.querySelector(".pnl");pm.classList.remove("pulse");void pm.offsetWidth;pm.classList.add("pulse");playing=false;last=0;setLive(false);$("play").textContent="▶ Resume";cueNo++;$("cuen").textContent=`Talking point ${cueNo} · ${fmt(now)}`;$("cuet").textContent=text}
 function finish(){playing=false;done=true;setLive(false);$("play").textContent="▶ Play";setTimeout(()=>{$("sumcard").innerHTML=C.summaryHTML;$("summary").hidden=false},1200)}
 function setLive(on){$("live").classList.toggle("on",on);$("livetxt").textContent=on?"MONITORING":"STANDBY"}
 $("play").onclick=()=>{if(done)reset();$("cue").hidden=true;playing=!playing;setLive(playing);$("play").textContent=playing?"❚❚ Pause":"▶ Play";if(playing)requestAnimationFrame(tick)};
